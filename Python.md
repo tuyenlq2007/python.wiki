@@ -7,9 +7,7 @@ https://gist.github.com/sloria/7001839
 
 https://docs.python.org/3/tutorial/stdlib2.html#multi-threading
 
-design pattern
-
-	http://c2.com/cgi/wiki?PythonSingleton
+design pattern	http://c2.com/cgi/wiki?PythonSingleton
 
 	https://github.com/faif/python-patterns/blob/master/borg.py
 
