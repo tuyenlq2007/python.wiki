@@ -1,3 +1,4 @@
+#Singleton as Borg and Selenium
 class TestSuit:
 
     def __init__(self):
