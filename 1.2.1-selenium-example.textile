@@ -1,6 +1,3 @@
-str = "Line1#abcd"
-print str.split('#')[0]
-
 #Convert locator
 class ConvertLocator:
 	
@@ -10,9 +7,39 @@ class ConvertLocator:
 			'b': 2,
 		}[x]
 
-def convert_locator(ByLocator):
-	browser = Borg()		
-	return {
-		'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
-		'xpath': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
-	}[ByLocator]
+	def convert_locator(self, ByLocator):
+		browser = Borg()		
+		return {
+			'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+			'xpath': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+		}[ByLocator.split('#')[0]]
+
+#Singleton as Borg
+class Borg:
+
+	__shared_state = {}
+	instance = None
+	
+	def __init__(self):
+		self.__dict__ = self.__shared_state
+		#Borg template all your code her
+		
+	def get_instance(self):
+		from selenium import webdriver
+		if (self.instance == None):
+			self.instance = webdriver.Firefox()
+		return self.instance
+	
+	def quit(self):
+	    self.instance.quit()
+		
+str = "Line1#abcd"
+print str.split('#')[0]
+
+locator='name#p'
+browser = Borg()		
+browser.get_instance().get("http://yahoo.com")
+from selenium.webdriver.common.keys import Keys
+#elem = browser.get_instance().find_element_by_name(locator.split('#')[1])  # Find the search box
+elem = ConvertLocator().convert_locator(locator)
+elem.send_keys('abc' + Keys.RETURN)
