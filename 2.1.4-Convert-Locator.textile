@@ -39,8 +39,7 @@ class TestSuit:
 #		}[ByLocator]
 
 
-
-class Locator
+class Locator:
 
 	def convert_locator(self, ByLocator):
 		browser = Borg()		
