@@ -27,3 +27,68 @@ except IOError:
 else:
    print "Written content in the file successfully"
    fh.close()
+
+#Function
+def fib(n):    # write Fibonacci series up to n
+	a, b = 0, 1
+	while a < n:
+		print a,
+		a, b = b, a+b
+		
+fib(200)
+
+def f(a, L=[]):
+    L.append(a)
+    return L
+
+print(f(1))
+
+#Lamda
+def make_incrementor(n):
+    return lambda x: x + n
+
+f=make_incrementor(42)
+print(f(1))
+
+
+#Singleton as Borg
+class Borg:
+
+	__shared_state = {}
+	state = ''
+	
+	def __init__(self):
+		self.__dict__ = self.__shared_state
+		#Borg template all your code her
+		self.state = 'Init'
+		
+	def set_value(self, value):
+		self.state = value
+
+b = Borg()
+print (b.state)
+c = Borg()
+c.set_value('temp')
+print (c.state)
+print (b.state)
+
+#Selenium as Borg
+class BorgSelenium:
+	
+	__shared_state = {}
+	browser = None
+	
+	def __init__(self):
+		self.__dict__ = self.__shared_state
+		#Borg template all your code her
+		
+	def get_browser(self):
+		from selenium import webdriver
+		if (self.browser == None):
+			self.browser = webdriver.Firefox()
+		return self.browser
+			
+b = BorgSelenium()
+b.get_browser()
+c = BorgSelenium()
+c.get_browser().get('http://google.com')
