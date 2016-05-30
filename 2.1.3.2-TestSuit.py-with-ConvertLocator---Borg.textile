@@ -26,22 +26,19 @@ class TestSuit:
 		self._status = ''
 		#browser = Borg()		
 		#elem = browser.get_instance().find_element_by_name(locator.split('#')[1])  # Find the search box
-		elem = Locator().convert_locator(ByLocator)
+		elem = Locator().find_element_locator(ByLocator)
 		#elem = browser.get_instance().find_element_by_name('p')  # Find the search box
 		elem.send_keys(value + Keys.RETURN)
 		# browser.quit()
 
-#	def convert_locator(ByLocator):
-#		browser = Borg()		
-#		return {
-#			'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
-#			'xpath': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
-#		}[ByLocator]
+    def close_page(self):
+		browser = Borg()
+		browser.quit()
 
-
+	
 class Locator:
 
-	def convert_locator(self, ByLocator):
+	def find_element_locator(self, ByLocator):
 		browser = Borg()		
 		return {
 			'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
