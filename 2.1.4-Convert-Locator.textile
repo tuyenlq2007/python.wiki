@@ -1,0 +1,104 @@
+class TestSuit:
+
+    def __init__(self):
+		self._status = ''
+		self._page_info = ''
+
+    def get_page_info(self, page_info):        
+		self._page_info = page_info
+
+    def do_nothing(self):        
+		self._status = ''
+
+    def compare_page_info(self, expected_info):
+        if expected_info != self._page_info:
+            raise AssertionError("Expected status to be '%s' but was '%s'"
+                                  % (expected_info, self._page_info))
+
+    def navigate_to(self, url_info):
+		self._status = ''
+		browser = Borg()		
+		browser.get_instance().get(url_info)
+		assert 'Yahoo' in browser.get_instance().title
+		
+    def set_webedit(self, ByLocator, value):
+		from selenium.webdriver.common.keys import Keys
+		self._status = ''
+		#browser = Borg()		
+		#elem = browser.get_instance().find_element_by_name(locator.split('#')[1])  # Find the search box
+		elem = Locator().convert_locator(ByLocator)
+		#elem = browser.get_instance().find_element_by_name('p')  # Find the search box
+		elem.send_keys(value + Keys.RETURN)
+		# browser.quit()
+
+#	def convert_locator(ByLocator):
+#		browser = Borg()		
+#		return {
+#			'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+#			'xpath': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+#		}[ByLocator]
+
+
+
+class Locator
+
+	def convert_locator(self, ByLocator):
+		browser = Borg()		
+		return {
+			'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+			'xpath': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+		}[ByLocator.split('#')[0]]	
+	
+	
+#Singleton as Borg
+class Borg:
+
+	__shared_state = {}
+	instance = None
+	
+	def __init__(self):
+		self.__dict__ = self.__shared_state
+		#Borg template all your code her
+		
+	def get_instance(self):
+		from selenium import webdriver
+		if (self.instance == None):
+			self.instance = webdriver.Firefox()
+		return self.instance
+	
+	def quit(self):
+	    self.instance.quit()
+	
+#Page API
+class Page:
+
+	def __init__(self):
+		self.browser = Borg().get_instance()
+		
+	def navigate_to_url(self, input_url):
+		self.browser.get(input_url)
+		
+	def set_web_text(self, input_value):
+		from selenium.webdriver.common.keys import Keys
+		elem = self.browser.find_element_by_name('p')
+		elem.send_keys(input_value)
+		elem.send_keys(Keys.RETURN)
+		
+
+#rm1 = Page()
+#rm1.navigate_to_url('http://www.yahoo.com')
+#rm2 = Page()
+#rm2.set_web_text('Tuyen')
+
+#rm1 = Borg()
+#rm1.get_instance().get('http://www.yahoo.com')
+#rm1.get_instance().quit()
+#rm2 = Borg()
+#elem = rm1.get_instance().find_element_by_name('p')
+#elem.send_keys('a')
+#from selenium.webdriver.common.keys import Keys
+#elem.send_keys(Keys.RETURN)
+#rm1.state = 'Idle'
+#rm2.state = 'Running'
+#print('rm1: {0}'.format(rm1))
+#print('rm2: {0}'.format(rm2))
