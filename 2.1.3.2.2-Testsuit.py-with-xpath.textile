@@ -7,13 +7,7 @@ class Locator:
 		WebDriverWait(Borg().get_instance(), 10)
 		if ByLocator.split(':=')[0] == 'name': return browser.get_instance().find_element_by_name(ByLocator.split(':=')[1])
 		if ByLocator.split(':=')[0] == 'id': return browser.get_instance().find_element_by_id(ByLocator.split(':=')[1])
-		#if ByLocator.split(':=')[0] == 'xpath': return browser.get_instance().find_element_by_xpath('//*[@id="sf"]/input[1]')
-		#str = 'xpath:=//*[@id="sf"]/input[1]'		
-		if ByLocator.split(':=')[0] == 'xpath':
-		#	raise AssertionError("Expected status to be '%s' but was '%s'"
-        #                          % (ByLocator, 'xpath:=//*[@id="sf"]/input[1]'))
-			return browser.get_instance().find_element_by_xpath(ByLocator.split(':=')[1])
-	
+		if ByLocator.split(':=')[0] == 'xpath': return browser.get_instance().find_element_by_xpath(ByLocator.split(':=')[1])
 	
 #Singleton as Borg
 class Borg:
@@ -32,27 +26,32 @@ class Borg:
 	
 #Page API
 class PageAPI:
+	
+	session = Borg().get_instance()		
+			
+	def get_element_locator(self, ByLocator):			
+		if ByLocator.split(':=')[0] == 'name': return self.session.find_element_by_name(ByLocator.split(':=')[1])
+		if ByLocator.split(':=')[0] == 'id': return self.session.find_element_by_id(ByLocator.split(':=')[1])
+		if ByLocator.split(':=')[0] == 'xpath': return self.session.find_element_by_xpath(ByLocator.split(':=')[1])
 
-		
 	def navigate_to_url(self, input_url):
-		Borg().get_instance().get(input_url)
+		self.session.get(input_url)
 		
-	def set_web_text(self, ByLocator, value):
-		from selenium.webdriver.common.keys import Keys
-		elem = Locator().find_element_locator(ByLocator)
+	def set_web_text(self, ByLocator, value):	
+		elem = self.get_element_locator(ByLocator)
 		elem.send_keys(value)
 		
 	def press_webbutton(self, ByLocator):
 		from selenium.webdriver.common.keys import Keys
-		elem = Locator().find_element_locator(ByLocator)
+		elem = self.get_element_locator(ByLocator)
 		elem.send_keys(Keys.RETURN)	
 	
 	def wait(self, time):
 		from selenium.webdriver.support.ui import WebDriverWait
-		WebDriverWait(Borg().get_instance(), time)
+		WebDriverWait(self.session, time)
 
 	def close_page(self):
-		Borg().get_instance().quit()
+		self.session.quit()
 
 #TestSuit		
 class TestSuit:
@@ -87,4 +86,5 @@ class TestSuit:
 		
     def close_page(self):
 		PageAPI().close_page()
+
 
