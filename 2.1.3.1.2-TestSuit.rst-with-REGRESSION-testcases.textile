@@ -1,0 +1,206 @@
+Organizing test cases
+=====================
+
+Test suites
+-----------
+
+Collections of test cases are called test suites in Robot
+Framework. Every input file which contains test cases forms a test
+suite. When `running this demo`_, you see test suite
+:name:`Quickstart` in the console output. This name is got from the
+file name and it is also visible in the report and log.
+
+It is possible to organize test cases hierarchically by placing test
+case files into directories and these directories into other
+directories. All these directories automatically create higher level
+test suites that get their names from directory names.  Since test
+suites are just files and directories, they are trivially placed into
+any version control system.
+
+You can test running a directory as a test suite by running following
+command in the directory where this guide is located::
+
+   pybot .
+
+
+Setup and teardown
+------------------
+
+If you want a set of actions to occur before and after each test
+executes, use the :name:`Test Setup` and :name:`Test Teardown`
+settings like so:
+
+.. table:: 
+   :class: example
+
+   ===============  ========================
+       Setting                Value
+   ===============  ========================
+   Suite Setup      Set Page Info
+   Test Setup       Set Page Info
+   Test Teardown    \
+   Suite Teardown   \
+   ===============  ========================
+
+Similarly you can use the :name:`Suite Setup` and :name:`Suite
+Teardown` settings to specify actions to be executed before and after
+an entire test suite executes.
+
+
+
+Higher-level test cases
+-----------------------
+
+Test cases can also be created using only high-level keywords that
+take no arguments. This style allows using totally free text which is
+suitable for communication even with non-technical customers or
+other stakeholders. Robot Framework does not enforce any particular
+style for writing test cases, and it is possible to use for example
+*given-when-then* format popularized by `behavior-driven development`__
+(BDD) like in the example below.
+
+__ http://en.wikipedia.org/wiki/Behavior_driven_development
+
+.. table:: 
+   :class: example
+
+   ========================  ===========================================
+           Test Case                           Steps             
+   ========================  ===========================================
+   User can change password  Given user can compare page info
+   \                         when she get page info
+   ========================  ===========================================
+
+This kind of use-case or user-story-like test cases are ideally suited
+for *acceptance test-driven development* (ATDD). In ATDD acceptance
+tests are written before implementing actual product features and they
+act also as requirements.
+
+
+Low-level Test cases
+==========
+
+Robot Framework test cases are created using a simple tabular syntax. For example the following table has two tests:
+
+   * User can create an account and log in
+   * User cannot log in with bad password
+
+.. table:: 
+   :class: example
+
+   =====================================  =================================
+               Test Case                                Action             
+   =====================================  =================================
+   User open page                         Open page                        
+   TC - 1 User enter search text          Search yahoo 1                   
+   TC - 2 User enter search text          Search yahoo 2                   
+   User exists                            Exist page                       
+   =====================================  =================================
+   
+   
+Variables
+=========
+
+Defining Variables
+------------------
+
+Variables are an integral part of Robot Framework. Usually any data used in
+tests that is subject to change is best defined as variables. Syntax for
+variable definition is quite simple, as seen in this table:
+
+.. table:: 
+   :class: example
+
+   ======================  =============================================================================  
+          Variable                                           Value
+   ======================  ============================================================================= 
+   ${PAGEINFO}             rentalApp
+   ${WEBEDIT_SEARCH}       name:=p
+   ${WEBBUTTON_SEARCH}     id:=UHSearchWeb
+   ${WEBBUTTON_SEARCH2}    xpath:=//\*[@id="sf"]/input[1]
+   ${WAIT_TIME}            15
+   ${URL}                  http://yahoo.com
+   ${value1}               selenium
+   ${value2}               Tuyen
+   ======================  =============================================================================
+
+Variables can also be given from the command line which is useful if
+the tests need to be executed in different environments. For example
+this demo can be executed like::
+
+   pybot --variable USERNAME:johndoe --variable PASSWORD:J0hnD0e quickstart.html
+
+In addition to user defined variables, there are some built-in
+variables that are always available. These variables include
+:var:`${TEMPDIR}` and :var:`${/}` which are used in the above table.
+
+
+Library keywords
+----------------
+
+All lowest level keywords are defined in test libraries which are
+implemented using standard programming languages. Robot Framework
+comes with a `handful of libraries`__ including an OperatingSystem_
+library to support common operating system functions, and a
+Screenshot_ library for taking screenshots.  In addition to these
+*standard libraries*, there are other libraries distributed in
+separate open source projects, such as SeleniumLibrary_ for Web
+testing. It is also easy to `implement your own libraries`__ when
+there is no suitable library available. 
+
+__ http://code.google.com/p/robotframework/wiki/TestLibraries
+__ `Creating test libraries`_
+
+To be able to use keywords provided by a test library, it must be taken
+into use.  Tests in this file need keywords from the standard
+OperatingSystem library (e.g. :name:`Remove File`) as well as from a
+custom made LoginLibrary (e.g. :name:`Attempt to login with
+credentials`). Both of these libraries are imported in so called
+*setting table* below.
+
+.. table:: 
+   :class: example
+
+   ===============  ========================
+       Setting                Value
+   ===============  ========================
+   Library          OperatingSystem
+   Library          testlibs/TestSuit.py
+   ===============  ========================
+
+
+User-defined keywords
+---------------------
+
+One of the most powerful features of Robot Framework is the ability to
+easily create new higher-level keywords from other keywords. The
+syntax for creating these so called *user-defined keywords*, or *user
+keywords* for short, is similar to the syntax that is used for
+creating test cases. All the higher-level keywords needed in previous
+test cases are created in the *keyword table* below.
+
+.. table:: 
+   :class: example
+
+   ===============================================  =================================  ==============================  ================
+                   Keyword                                         Action                          Argument                Argument
+   ===============================================  =================================  ==============================  ================
+   Set Page Info                                    Get Page Info                      ${PAGEINFO}                     \
+   Given user can compare page info                 Do NoThing                         \                               \
+   when she get page info                           Compare Page Info                  ${PAGEINFO}                     \
+   Open page                                        [Arguments]                        \                               \
+   \                                                Navigate To                        ${URL}                          \
+   Search yahoo 1                                   [Arguments]                        \                               \
+   \                                                Set Web Edit                       ${WEBEDIT_SEARCH}               selenium
+   \                                                Press Web Button                   ${WEBBUTTON_SEARCH}             \
+   \                                                Wait                               ${WAIT_TIME}                    \
+   Search yahoo 2                                   [Arguments]                        \                               \
+   \                                                Set Web Edit                       ${WEBEDIT_SEARCH}               Tuyen
+   \                                                Press Web Button                   ${WEBBUTTON_SEARCH2}            \
+   Exist page                                       Close page                         \                               \
+   ===============================================  =================================  ==============================  ================
+   
+
+
+   
+   
