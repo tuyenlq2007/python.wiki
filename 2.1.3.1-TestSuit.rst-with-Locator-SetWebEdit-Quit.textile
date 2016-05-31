@@ -92,7 +92,7 @@ Robot Framework test cases are created using a simple tabular syntax. For exampl
                Test Case                                Action                            Argument                          Argument
    =====================================  =================================  =================================  =================================
    User open page                         Open page                          http://yahoo.com            
-   User enter search text                 Enter search text                  name#p                             seleniumhq     
+   User enter search text                 Search yahoo                       ${WEBEDIT_SEARCH}                  seleniumhq     
    User exists                            Exist page                         
    =====================================  =================================  =================================  =================================
    
@@ -114,6 +114,8 @@ variable definition is quite simple, as seen in this table:
           Variable                                           Value
    ======================  ============================================================================= 
    ${PAGEINFO}             rentalApp
+   ${WEBEDIT_SEARCH}       name#p
+   ${WEBBUTTON_SEARCH}     id#UHSearchWeb
    ======================  =============================================================================
 
 Variables can also be given from the command line which is useful if
@@ -182,8 +184,9 @@ test cases are created in the *keyword table* below.
    when she get page info                           Compare Page Info                  ${PAGEINFO}                     \
    Open page                                        [Arguments]                        ${url}                          \
    \                                                Navigate To                        ${url}                          \
-   Enter search text                                [Arguments]                        ${locator}                      ${value}
+   Search yahoo                                     [Arguments]                        ${locator}                      ${value}
    \                                                Set Web Edit                       ${locator}                      ${value}
+   \                                                Press Web Button                   ${WEBBUTTON_SEARCH}             \
    Exist page                                       Close page                         \                               \
    ===============================================  =================================  ==============================  ================
    
