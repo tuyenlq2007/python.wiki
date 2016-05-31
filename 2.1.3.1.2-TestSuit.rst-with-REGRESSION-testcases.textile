@@ -118,19 +118,29 @@ variable definition is quite simple, as seen in this table:
    ${WEBEDIT_SEARCH}       name:=p
    ${WEBBUTTON_SEARCH}     id:=UHSearchWeb
    ${WEBBUTTON_SEARCH2}    xpath:=//\*[@id="sf"]/input[1]
+   ${URL}                  http://yahoo.com
+   ${WAIT_TIME}            15
    ======================  =============================================================================
 
 .. table:: 
-   :class: testdata
+   :class: TC1-testdata
    
    ======================  =============================================================================  
           Variables                                           Value
    ======================  ============================================================================= 
-   ${URL}                  http://yahoo.com
-   ${WAIT_TIME}            15
    ${TC1-searchtext}       selenium
+   ======================  =============================================================================
+
+
+.. table:: 
+   :class: TC2-testdata
+   
+   ======================  =============================================================================  
+          Variables                                           Value
+   ======================  ============================================================================= 
    ${TC2-searchtext}       Tuyen
    ======================  =============================================================================
+   
 Variables can also be given from the command line which is useful if
 the tests need to be executed in different environments. For example
 this demo can be executed like::
