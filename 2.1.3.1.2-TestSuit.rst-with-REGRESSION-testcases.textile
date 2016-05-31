@@ -109,21 +109,28 @@ tests that is subject to change is best defined as variables. Syntax for
 variable definition is quite simple, as seen in this table:
 
 .. table:: 
-   :class: example
+   :class: properties
 
    ======================  =============================================================================  
-          Variable                                           Value
+          Variables                                           Value
    ======================  ============================================================================= 
    ${PAGEINFO}             rentalApp
    ${WEBEDIT_SEARCH}       name:=p
    ${WEBBUTTON_SEARCH}     id:=UHSearchWeb
    ${WEBBUTTON_SEARCH2}    xpath:=//\*[@id="sf"]/input[1]
-   ${WAIT_TIME}            15
-   ${URL}                  http://yahoo.com
-   ${value1}               selenium
-   ${value2}               Tuyen
    ======================  =============================================================================
 
+.. table:: 
+   :class: testdata
+   
+   ======================  =============================================================================  
+          Variables                                           Value
+   ======================  ============================================================================= 
+   ${URL}                  http://yahoo.com
+   ${WAIT_TIME}            15
+   ${TC1-searchtext}       selenium
+   ${TC2-searchtext}       Tuyen
+   ======================  =============================================================================
 Variables can also be given from the command line which is useful if
 the tests need to be executed in different environments. For example
 this demo can be executed like::
@@ -191,11 +198,11 @@ test cases are created in the *keyword table* below.
    Open page                                        [Arguments]                        \                               \
    \                                                Navigate To                        ${URL}                          \
    Search yahoo 1                                   [Arguments]                        \                               \
-   \                                                Set Web Edit                       ${WEBEDIT_SEARCH}               selenium
+   \                                                Set Web Edit                       ${WEBEDIT_SEARCH}               ${TC1-searchtext}
    \                                                Press Web Button                   ${WEBBUTTON_SEARCH}             \
    \                                                Wait                               ${WAIT_TIME}                    \
    Search yahoo 2                                   [Arguments]                        \                               \
-   \                                                Set Web Edit                       ${WEBEDIT_SEARCH}               Tuyen
+   \                                                Set Web Edit                       ${WEBEDIT_SEARCH}               ${TC2-searchtext}
    \                                                Press Web Button                   ${WEBBUTTON_SEARCH2}            \
    Exist page                                       Close page                         \                               \
    ===============================================  =================================  ==============================  ================
@@ -204,3 +211,4 @@ test cases are created in the *keyword table* below.
 
    
    
+
