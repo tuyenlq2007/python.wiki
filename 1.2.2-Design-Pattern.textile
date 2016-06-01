@@ -1,0 +1,261 @@
+#Convert locator
+class ConvertLocator:
+	
+	def f(x):
+		return {
+			'a': 1,
+			'b': 2,
+		}[x]
+
+	def convert_locator(self, ByLocator):
+		browser = Borg()		
+		return {
+			'name': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+			'xpath': browser.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+		}[ByLocator.split('#')[0]]
+
+#Singleton as Borg
+class Borg:
+
+	__shared_state = {}
+	instance = None
+	
+	def __init__(self):
+		self.__dict__ = self.__shared_state
+		#Borg template all your code her
+		
+	def get_instance(self):
+		from selenium import webdriver
+		if (self.instance == None):
+			self.instance = webdriver.Firefox()
+		return self.instance
+	
+	def quit(self):
+	    self.instance.quit()
+		
+#str = "Line1#abcd"
+#print str.split('#')[0]
+
+#locator='name#p'
+#browser = Borg()		
+#browser.get_instance().get("http://yahoo.com")
+#from selenium.webdriver.common.keys import Keys
+#elem = browser.get_instance().find_element_by_name('p')  # Find the search box
+#elem = ConvertLocator().convert_locator(locator)
+#elem.send_keys('abc' + Keys.RETURN)
+#from selenium.webdriver.support.ui import WebDriverWait
+#wait = WebDriverWait(browser.get_instance(), 2)
+#elem1 = browser.get_instance().find_element_by_xpath('//*[@id="sf"]/input[1]')  # Find the search box
+#elem1.send_keys(Keys.RETURN)
+
+#observable (publisher) and observer (subscriber)
+class Subscriber:
+    def __init__(self, name):
+        self.name = name
+    def update(self, message):
+        print('{} got message "{}"'.format(self.name, message))
+        
+class Publisher:
+    def __init__(self):
+        self.subscribers = set()
+    def register(self, who):
+        self.subscribers.add(who)
+    def unregister(self, who):
+        self.subscribers.discard(who)
+    def dispatch(self, message):
+        for subscriber in self.subscribers:
+            subscriber.update(message)
+
+pub = Publisher()
+
+bob = Subscriber('Bob')
+alice = Subscriber('Alice')
+john = Subscriber('John')
+
+pub.register(bob)
+pub.register(alice)
+pub.register(john)
+
+pub.dispatch("It's lunchtime!")
+
+pub.unregister(john)
+
+pub.dispatch("Time for dinner")
+
+
+#Factory
+class GreekGetter:
+
+    def __init__(self):
+        self.trans = {"dog":"abcd", "cat":"efgh"}
+
+    def get(self, msgid):
+        return self.trans.get(msgid, str(msgid))
+
+
+class EnglishGetter:
+
+    def get(self, msgid):
+        return str(msgid)
+
+#The dict() constructor builds dictionaries directly from sequences of key-value pairs:
+#When the keys are simple strings, it is sometimes easier to specify pairs using keyword arguments:
+#dict(sape=4139, guido=4127, jack=4098) = {'sape': 4139, 'jack': 4098, 'guido': 4127}
+#def get_localizer(language=):
+def get_localizer(language="English"):
+    languages = dict(English=EnglishGetter, Greek=GreekGetter)
+    return languages[language]()
+
+# Create our localizers
+e, g = get_localizer(language="English"), get_localizer(language="Greek")
+# Localize some text
+for msgid in "dog parrot cat bear".split():
+    print(e.get(msgid), g.get(msgid))
+
+
+
+#Adapter
+class Dog(object):
+    def __init__(self):
+        self.name = "Dog"
+
+    def bark(self):
+        return "woof!"
+
+
+class Cat(object):
+    def __init__(self):
+        self.name = "Cat"
+
+    def meow(self):
+        return "meow!"
+
+
+class Human(object):
+    def __init__(self):
+        self.name = "Human"
+
+    def speak(self):
+        return "'hello'"
+
+
+class Car(object):
+    def __init__(self):
+        self.name = "Car"
+
+    def make_noise(self, octane_level):
+        return "vroom{0}".format("!" * octane_level)
+
+
+class Adapter(object):
+
+    obj = object	
+
+    def __init__(self, obj):
+        self.obj = obj
+
+    def get_noise(self):
+		if self.obj.name == "Dog":
+			return self.obj.bark()
+        
+
+
+dog = Dog()
+adapt = Adapter(dog)
+print adapt.get_noise()
+
+
+trans = dict(dog="abcd", cat="efgh")
+print (trans['dog'])
+
+#Adapter
+class Dog(object):
+    def __init__(self):
+        self.name = "Dog"
+
+    def bark(self):
+        return "woof!"
+
+
+class Cat(object):
+    def __init__(self):
+        self.name = "Cat"
+
+    def meow(self):
+        return "meow!"
+
+
+class Human(object):
+    def __init__(self):
+        self.name = "Human"
+
+    def speak(self):
+        return "'hello'"
+
+
+class Car(object):
+    def __init__(self):
+        self.name = "Car"
+
+    def make_noise(self, octane_level):
+        return "vroom{0}".format("!" * octane_level)
+
+
+class Adapter(object):
+ 
+    def __init__(self, obj, **adapted_methods):
+        """We set the adapted methods in the object's dict"""
+        self.obj = obj
+        self.__dict__.update(adapted_methods)
+
+    def __getattr__(self, attr):
+        """All non-adapted calls are passed to the object"""
+        return getattr(self.obj, attr)
+        
+    def original_dict(self):
+        """Print original object dict"""
+        return self.obj.__dict__
+
+def main():
+    objects = []
+    dog = Dog()
+    print(dog.__dict__)
+    objects.append(Adapter(dog, make_noise=dog.bark))
+    print(objects[0].__dict__)
+    print(objects[0].original_dict())
+    cat = Cat()
+    objects.append(Adapter(cat, make_noise=cat.meow))
+    human = Human()
+    objects.append(Adapter(human, make_noise=human.speak))
+    car = Car()
+    objects.append(Adapter(car, make_noise=lambda: car.make_noise(3)))
+
+    for obj in objects:
+        print("A {0} goes {1}".format(obj.name, obj.make_noise()))
+
+
+if __name__ == "__main__":
+    main()
+	
+
+#The *args and **kwargs
+#arguments will be wrapped up in a tuple
+
+def foo(*args):
+     for a in args:
+         print a
+
+foo(1,2,3)
+
+#**kwargs will give you all keyword arguments often for dictionary
+def bar(**kwargs):
+     for a in kwargs:
+         print a, kwargs[a]
+
+bar(name='one', age=27)
+
+#Tuples and Sequences
+t = 12345, 54321, 'hello!'
+print t[0]
+u = t, (1, 2, 3, 4, 5)
+print u[0][1]
