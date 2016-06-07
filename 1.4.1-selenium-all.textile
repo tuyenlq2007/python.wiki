@@ -307,12 +307,43 @@ print u[0][1]
 #method 3 scroll to height
 #instance.execute_script("window.scrollTo(0, 100)")
 
-#python autoit
+
+
+
+##python autoit
 #import autoit
 #autoit.run("notepad.exe")
 #autoit.win_wait_active("[CLASS:Notepad]", 3)
 #autoit.control_send("[CLASS:Notepad]", "Edit1", "hello world{!}")
 #autoit.win_close("[CLASS:Notepad]")
 #autoit.control_click("[Class:#32770]", "Button2")
+
+
+##angularjs menu items
+#from selenium import webdriver
+##instance = webdriver.Chrome()
+#instance =  webdriver.Firefox()
+#instance.get("https://weather.com/en-GB")
+#instance.maximize_window()
+##mouse move to video
+#from selenium.webdriver.common.action_chains import ActionChains
+#video = instance.find_element_by_xpath('//*[@id="wx-header-wrap"]/div/div/div/div[3]/div/header/div[2]/div/span[3]/a')
+#hover = ActionChains(instance).move_to_element(video)
+#hover.perform()
+#import time
+#time.sleep(10)
+##click on menu item
+#extreme = instance.find_element_by_xpath('//*[@id="wx-header-wrap"]/div/div/div/div[3]/div/header/div[2]/div/span[3]/ul/li[3]/a')
+##print 'enabled:', elem.is_enabled()
+##print 'visible:', elem.is_displayed()
+#extreme.click()
+
+##angularjs table
+#from selenium import webdriver
+#instance =  webdriver.Firefox()
+#instance.get("http://simplydo.com/projector/")
+#instance.maximize_window()
+#table = instance.find_element_by_xpath('//body/div[3]/div/div[2]/table[1]/tbody') 
+#print table.get_attribute('innerHTML')
 
 
