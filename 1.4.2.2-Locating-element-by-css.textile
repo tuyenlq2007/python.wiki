@@ -1,6 +1,43 @@
+'''
+Created on Jun 8, 2016
 
+@author: tuyen.lq
+'''
 
-#locating css element
+# <div class="center-col wx-mid-wrap">
+# <main id="wx-main" class="region content">
+#  <div class="glomo_content_media width-100 float-left panel-pane content column module-padding data-eq-pane-md" data-eq-pts="pane: 1, pane-xs: 230, pane-sm: 300, pane-md: 465, pane-lg: 630px, pane-xl: 795" data-twc-controller="twc_glomo_content_media_controller as gcmVm" data-module-name="glomo_content_media" instance="4b61acfa-b7c4-4730-a539-0b9ba6da3e39" data-eq-state="pane-md">
+#   <div class="wx-module wx-corsican-small-module" data-tb-region="home_media" data-remove-pane-padding="">
+# 
+#     <div class="glomo-small-content-media glomo-content-media">
+# 
+#       
+#       <div class="wx-module wx-corsican-small-module remove-pane-padding">
+# 
+#         <ul data-glomo-content-media-indexer="" data-limit="4" data-mobile-limit="" data-count="gcmVm.count" data-show-more="gcmVm.showMore" data-show-less="gcmVm.showMoreButton()">
+#               <li data-tb-region-item="" data-gcm-index="1" class=" wx-module-odd">
+#                 <div class="wx-list-container">
+#                   <div class="wx-inner">
+#                     <div class="wx-image-wrapper">
+#                       <a target="_self" class="wx-media" href="https://weather.com/en-GB/unitedkingdom/featured-news/video/do-you-recognise-this" title="Recognise these? They're on the decline" data-from-str="link-1_">
+#                         <div class="intrinsic-16x9">
+#                           <img class="wx-media-image" src="https://dsx.weather.com/util/image/v/DVT_UK_HEDGEHOG_DECLINE_4_(Output_1)_1280x720_583237677.jpg?v=at&amp;w=320&amp;h=180&amp;api=7bb1c920-7027-4289-9c96-ae5e263980bc" data-src="https://dsx.weather.com/util/image/v/DVT_UK_HEDGEHOG_DECLINE_4_(Output_1)_1280x720_583237677.jpg?v=at&amp;w=320&amp;h=180&amp;api=7bb1c920-7027-4289-9c96-ae5e263980bc">
+#                         </div>
+#                         <span class="wx-faded-bg">
+#                           <span aria-hidden="true" class="wx-iconfont-global wx-icon-video"></span>
+#                                                                                   <span class="wx-video-duration"></span>
+#                           </span>
+#                       </a>
+#                     </div>
+# 
+#                     <div class="wx-content">
+#                       <a target="_self" class="wx-content-header " href="https://weather.com/en-GB/unitedkingdom/featured-news/video/do-you-recognise-this" title="Recognise these? They're on the decline" data-from-str="link-1_">
+#                         <div class="wx-title-wrapper">
+#                           <h2 class="wx-title not-truncated" data-twc-ellipsis="" data-twc-ellipsis-watch="window" data-twc-ellipsis-text="Recognise these? They're on the decline" style="word-wrap: break-word;">Recognise these? They're on the decline</h2>
+#                         </div>
+#                       </a>
+                      
+##locating css element
 from selenium import webdriver
 driver =  webdriver.Firefox()
 driver.get("https://weather.com/en-GB")
