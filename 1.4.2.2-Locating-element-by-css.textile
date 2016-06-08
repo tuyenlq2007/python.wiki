@@ -1,0 +1,16 @@
+
+
+#locating css element
+from selenium import webdriver
+driver =  webdriver.Firefox()
+driver.get("https://weather.com/en-GB")
+driver.maximize_window()
+import time
+time.sleep(10)
+##dung css id
+#content = driver.find_element_by_css_selector('#wx-main > div:nth-child(1) > div > div > div > ul > li:nth-child(1) > div > div > div.wx-content > a')
+##dung tag.class value
+##thay khoang trang bang dau cham
+#content = driver.find_element_by_css_selector('body > div > div.center-col.wx-mid-wrap > main.region.content > div:nth-child(1) > div > div > div > ul > li:nth-child(1) > div > div > div.wx-content > a')
+#content = driver.find_element_by_css_selector('main.region.content > div:nth-child(1) > div > div > div > ul > li:nth-child(1) > div > div > div.wx-content > a')
+content.click()
