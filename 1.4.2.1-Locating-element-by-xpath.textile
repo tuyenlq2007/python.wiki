@@ -1,0 +1,84 @@
+#pool driver selenium
+#from selenium import webdriver
+#instance = webdriver.Firefox()
+#instance.get("http://google.com")
+#url = instance.command_executor._url
+#session_id = instance.session_id
+#driver = webdriver.Remote(command_executor=url,desired_capabilities={})
+#driver.session_id = session_id
+#driver.get("http://www.mrsmart.in")
+
+#switch to new windows
+#from selenium import webdriver
+#driver = webdriver.Firefox()
+#driver.get("http://www.cdot.in")
+#window_before = driver.window_handles[0]
+#print window_before
+#driver.find_element_by_xpath("//a[@href='http://www.cdot.in/home.htm']").click()
+#window_after = driver.window_handles[1]
+#driver.switch_to_window(window_after)
+#print window_after
+#driver.close()
+#driver.find_element_by_link_text("ATM").click()
+#driver.switch_to_window(window_before)
+#driver.close()
+
+
+#selenium chrome drive roll page down
+#from selenium import webdriver
+#instance = webdriver.Chrome()
+#instance.get("http://google.com")
+#from selenium.webdriver.common.keys import Keys
+#elem = instance.find_element_by_name('q')  # Find the search box
+#elem.send_keys('abc' + Keys.RETURN)
+#from selenium.webdriver.support.ui import WebDriverWait
+#wait = WebDriverWait(instance, 25)
+#import time
+#time.sleep(10)
+#from selenium.webdriver.common.by import By
+#id = instance.find_element(By.XPATH, '//*[@id="rso"]/div[4]/div[5]/div/h3/a') 
+#method 1
+#id.send_keys(Keys.PAGE_DOWN)
+#method 2 scroll to end
+#instance.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+#method 3 scroll to height
+#instance.execute_script("window.scrollTo(0, 100)")
+
+
+
+
+##python autoit
+#import autoit
+#autoit.run("notepad.exe")
+#autoit.win_wait_active("[CLASS:Notepad]", 3)
+#autoit.control_send("[CLASS:Notepad]", "Edit1", "hello world{!}")
+#autoit.win_close("[CLASS:Notepad]")
+#autoit.control_click("[Class:#32770]", "Button2")
+
+
+##angularjs menu items
+#from selenium import webdriver
+##instance = webdriver.Chrome()
+#instance =  webdriver.Firefox()
+#instance.get("https://weather.com/en-GB")
+#instance.maximize_window()
+##mouse move to video
+#from selenium.webdriver.common.action_chains import ActionChains
+#video = instance.find_element_by_xpath('//*[@id="wx-header-wrap"]/div/div/div/div[3]/div/header/div[2]/div/span[3]/a')
+#hover = ActionChains(instance).move_to_element(video)
+#hover.perform()
+#import time
+#time.sleep(10)
+##click on menu item
+#extreme = instance.find_element_by_xpath('//*[@id="wx-header-wrap"]/div/div/div/div[3]/div/header/div[2]/div/span[3]/ul/li[3]/a')
+##print 'enabled:', elem.is_enabled()
+##print 'visible:', elem.is_displayed()
+#extreme.click()
+
+##angularjs table
+#from selenium import webdriver
+#instance =  webdriver.Firefox()
+#instance.get("http://simplydo.com/projector/")
+#instance.maximize_window()
+#table = instance.find_element_by_xpath('//body/div[3]/div/div[2]/table[1]/tbody') 
+#print table.get_attribute('innerHTML')
