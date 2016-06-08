@@ -79,6 +79,7 @@
 #from selenium import webdriver
 #instance =  webdriver.Firefox()
 #instance.get("http://simplydo.com/projector/")
+##maximize moi thay duoc element
 #instance.maximize_window()
 #table = instance.find_element_by_xpath('//body/div[3]/div/div[2]/table[1]/tbody') 
 #print table.get_attribute('innerHTML')
