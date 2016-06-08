@@ -38,7 +38,6 @@ Created on Jun 8, 2016
 #                       </a>
                       
 ##locating link text
-##return an iterable object.
 from selenium import webdriver
 driver =  webdriver.Firefox()
 driver.get("https://weather.com/en-GB")
