@@ -1,5 +1,5 @@
-##Iron Python Excel
-class CommonLib:     
+##Excel
+class ExcelHandle:     
     def compareTowExcel(self):
         import clr
         clr.AddReference("Microsoft.Office.Interop.Excel")
@@ -36,13 +36,31 @@ class CommonLib:
                 ws2.Cells[iRow,iCol].Interior.ColorIndex = 3
                 CompareTwoSheet = False 
         
-        #ex.DisplayAlerts = False       
+        #ex.DisplayAlerts = False     
+        filehandle = FileHandle()
+        filehandle.deleteFile('C:\\Intel\\foo2.xls')
         workbook.saveas('C:\\Intel\\foo2.xls')
         workbook.close
         #ex.DisplayAlerts = True
         ex.Quit()
 
-common = CommonLib()
+class FileHandle:   
+    def deleteFilesInFolder(self):
+        pass
+    
+    def deleteFile(self, file_path):
+        #!/usr/bin/python
+        import os
+        import os.path
+        #myfile="/tmp/foo.txt"        
+        ## if file exists, delete it ##
+        if os.path.isfile(file_path) and os.path.exists (file_path):
+                os.remove(file_path)
+        else:    ## Show an error ##
+                print("Error: %s file not found" % file_path)
+
+common = ExcelHandle()
 common.compareTowExcel()
+
 
 
