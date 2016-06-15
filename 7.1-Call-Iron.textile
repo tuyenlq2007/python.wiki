@@ -1,1 +1,4 @@
-7.1 Call Iron
+
+import os
+os.chdir("C:\\IronPython 2.7")
+os.system(r"ipy D:\python\sample\iron.py")
