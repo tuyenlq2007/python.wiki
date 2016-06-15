@@ -1,0 +1,113 @@
+##Excel
+
+class FileHandle:   
+    def deleteFilesInFolder(self):
+        pass
+    
+    def deleteFile(self, file_path):
+        #!/usr/bin/python
+        import os
+        import os.path
+        #myfile="/tmp/foo.txt"        
+        ## if file exists, delete it ##
+        if os.path.isfile(file_path) and os.path.exists (file_path):
+                os.remove(file_path)
+        else:    ## Show an error ##
+                print("Error: %s file not found" % file_path)
+                
+                
+class ExcelHandle:
+    
+    filehandle = {}
+      
+    def __init__(self):
+        self.filehandle = FileHandle()
+            
+    def compareTowExcel(self, strExcelPath, strSheet1, strSheet2, strResultFile):
+        import clr
+        clr.AddReference("Microsoft.Office.Interop.Excel")
+        from Microsoft.Office.Interop import Excel 
+        ex = Excel.ApplicationClass()   
+        ex.Visible = True
+         
+        workbook = ex.Workbooks.Open(strExcelPath)
+        ws1 = workbook.Worksheets[strSheet1]
+        ws2 = workbook.Worksheets[strSheet2]
+        #print ws1.UsedRange.Rows.Count
+        #print ws.Rows[1].Value2[0,1]
+        #ws1.Cells[1,1].Interior.ColorIndex = 0
+        
+        iCountRows1 = ws1.UsedRange.Rows.Count
+        iCountRows2 = ws1.UsedRange.Rows.Count
+        
+        #print ws1.Rows[1].Value2[0,0]
+        print ws1.Cells[1,1].value()
+          
+        if iCountRows1 > iCountRows2 :
+            iMaxRows = iCountRows1
+        else:
+            iMaxRows = iCountRows2
+         
+        ws1.Cells[2,2].Interior.ColorIndex = 3
+         
+        for iter in range(1,iMaxRows) :
+            iRow=iter
+            iCol=1
+            if ws1.Cells[iRow,iCol].value() <> ws2.Cells[iRow,iCol].value() :        
+                print ws1.Cells(iRow,iCol).value()
+                ws1.Cells[iRow,iCol].Interior.ColorIndex = 3
+                ws2.Cells[iRow,iCol].Interior.ColorIndex = 3
+                CompareTwoSheet = False 
+        
+        ex.DisplayAlerts = False   
+        self.deletefile(strResultFile)
+        workbook.saveas(strResultFile)
+        workbook.close
+        ex.Quit()
+
+    def sortThreeColsExcel(self, strExcelPath, strSheet, strResultFile):
+        import clr
+        import System
+        clr.AddReference("Microsoft.Office.Interop.Excel")     
+        from Microsoft.Office.Interop import Excel
+        
+        ex = Excel.ApplicationClass()   
+        ex.Visible = True
+        xlAscending = 1
+        xlYes = 1 
+        workbook = ex.Workbooks.Open(strExcelPath)        
+        ws = workbook.Worksheets[strSheet]        
+        wsRange = ws.UsedRange        
+        wsRange.Sort (ws.Range('A1'), xlAscending,ws.Range('B1'),System.Type.Missing,xlAscending, ws.Range('C1'), xlAscending, xlYes)   
+        self.deletefile(strResultFile)
+        workbook.saveas(strResultFile)
+        workbook.close
+        ex.Quit()
+    
+    def deletefile(self, strFilePath):
+        filehandle1 = FileHandle()
+        filehandle1.deleteFile(strFilePath)
+
+        
+
+
+
+# import sys, getopt
+# def main(argv):
+#     pass
+# 
+# if __name__ == "__main__":
+#     main(sys.argv[1:])
+#     print 'Number of arguments:', len(sys.argv), 'arguments.'
+#     print 'Argument List:', str(sys.argv)
+#     print sys.argv[1]
+#     common = ExcelHandle()
+#     common.compareTowExcel(sys.argv[1], sys.argv[2], sys.argv[3])
+
+exInstance = ExcelHandle()
+#common.compareTowExcel('C:\\Intel\\foo1.xls', 'Sheet1','Sheet2', 'C:\\Intel\\foo2.xls')
+exInstance.sortThreeColsExcel('C:\\Intel\\foo1.xls', 'Sheet1', 'C:\\Intel\\foo2.xls')
+    
+    
+
+
