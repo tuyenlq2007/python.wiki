@@ -1,2 +1,6 @@
 # pip install pandas
 # pip install xlrd
+
+XLRD allows you to extract data from Excel spreadsheet files. So you can compare two files easily. (read)
+
+XLWT allows you to create some Excel files. (write)
