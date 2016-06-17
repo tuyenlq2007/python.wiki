@@ -35,14 +35,31 @@ class ConvertLocator:
         }[ByLocator.split('#')[0]]
 
 
-#####Static Class Execution Flag##################
-class OnlyOne:       
-    __instance = True
-    def __getattr__(self):
-        return  OnlyOne.__instance
-    def __setattr__(self, bInstance):
-        OnlyOne.__instance = bInstance
-    
+#####Singleton Class Execution Flag##################
+#class OnlyOne:       
+#     __instance = True
+#     def __getattr__(self):
+#         return  OnlyOne.__instance
+#     def __setattr__(self, bInstance):
+#         OnlyOne.__instance = bInstance
+class OnlyOne:
+ 
+    __shared_state = {}
+    __instance = None
+     
+    def __init__(self):
+        self.__dict__ = self.__shared_state
+        #Borg template all your code her
+     
+    def setattr(self, bBool):        
+        self.__instance = bBool
+         
+    def getattr(self):        
+        if (self.__instance == None):
+            self.__instance = True
+        return self.__instance
+ 
+                 
 ###PageApi####################
 class PageApi():
     
@@ -59,7 +76,7 @@ class PageApi():
         
     def setWebEdit(self, __locator, __value):
         #terminate if flag OnlyOne is False
-        if not OnlyOne().__getattr__(): return None
+        if not OnlyOne().getattr(): return None
         try:
             __webElement = ConvertLocator().convert_locator(__locator)
             __webElement.send_keys(__value)
@@ -106,24 +123,27 @@ class ObserverLog(AbstractObserver):
 #ObserverState
 class ObserverState(AbstractObserver):    
     #abstractmethod    
-    def update(self, error):
+    def update(self, error={}):
         #Set execution STOP
         __onlyOne = OnlyOne() 
-        __onlyOne.__setattr__(False)
-        print ("set __State: " + str(__onlyOne.__getattr__()))        
+        __onlyOne.setattr(False)
+        print ("set __State: " + str(__onlyOne.getattr()))        
             
-
-####Sample Execution###########     
+    
+###Sample Execution###########     
 def main():
     __pageApi =  PageApi("Yahoo")
     __pageApi.navigateUrl("http://yahoo.com")
-    #OnlyOne().__setattr__(False)
-    __pageApi.setWebEdit('name#q', 'abc')    
-    #call iron python
-    #import os
-    #os.chdir("C:\\IronPython 2.7")
-    #os.system(r"ipy D:\python\sample\.pyiron C:\Intel\foo1.xls Sheet1 Sheet2")
-
+    x = OnlyOne() 
+    x.setattr(False)
+    print(str(x.getattr()))
+    __pageApi.setWebEdit('name#p', 'abc')
+    print(str(x.getattr()))    
+#     #call iron python
+#     import os
+#     os.chdir("C:\\IronPython 2.7")
+#     os.system(r"ipy D:\python\sample\.pyiron C:\Intel\foo1.xls Sheet1 Sheet2")
+      
 if __name__ == '__main__':
     main()       
 
@@ -151,7 +171,66 @@ if __name__ == '__main__':
 #os.chdir("C:\\IronPython 2.7")
 #os.system(r"ipy D:\python\sample\.pyiron C:\Intel\foo1.xls Sheet1 Sheet2")
 
+# 
+# 
+# #Singleton as Borg1
+# class OnlyOne1:
+#    
+#     __shared_state = {}
+#     __instance = None
+#        
+#     def __init__(self):
+#         self.__dict__ = self.__shared_state
+#         #Borg template all your code her
+#        
+#     def set_instance(self, bBool):        
+#         self.__instance = bBool
+#            
+#     def get_instance(self):        
+#         if (self.__instance == None):
+#             self.__instance = True
+#         return self.__instance
+#     
+#       
+# b=OnlyOne1()
+# print str(b.get_instance())
+# c=OnlyOne1()
+# print str(c.get_instance())
+# c.set_instance(False)
+# print str(c.get_instance())
 
+
+
+# #####Singleton Class Execution Flag##################
+# #class OnlyOne:       
+# #     __instance = True
+# #     def __getattr__(self):
+# #         return  OnlyOne.__instance
+# #     def __setattr__(self, bInstance):
+# #         OnlyOne.__instance = bInstance
+# class OnlyOne1:
+#     __shared_state = {}
+#     __instance = None
+#      
+#     def __init__(self):
+#         self.__dict__ = self.__shared_state
+#         #Borg template all your code her
+#      
+#     def __setattr__(self, bBool):        
+#         self.__instance = bBool
+#          
+#     def __getattr__(self):        
+#         if (self.__instance == None):
+#             self.__instance = True
+#         return self.__instance
+    
+    
+# b=OnlyOne1()
+# print str(b.get_instance())
+# c=OnlyOne1()
+# print str(c.get_instance())
+# c.set_instance(False)
+# print str(c.get_instance())
 
 
 '''
