@@ -1,54 +1,97 @@
-class Dog(object):
-    def __init__(self):
-        self.name = "Dog"
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
-    def bark(self):
-        return "woof!"
+# Example of `adapter' design pattern
+# Copyright (C) 2011 Radek Pazdera
 
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
 
-class Cat(object):
-    def __init__(self):
-        self.name = "Cat"
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
 
-    def meow(self):
-        return "meow!"
-
-
-class Human(object):
-    def __init__(self):
-        self.name = "Human"
-
-    def speak(self):
-        return "'hello'"
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-class Car(object):
-    def __init__(self):
-        self.name = "Car"
+# # Adaptee (source) interface
+# class EuropeanSocketInterface:
+#     def voltage(self): pass
+#     
+#     def live(self): pass
+#     def neutral(self): pass
+#     def earth(self): pass
 
-    def make_noise(self, octane_level):
-        return "vroom{0}".format("!" * octane_level)
+# Adaptee
+class Socket():
+    def voltage(self):
+        return 230
 
+    def live(self):
+        return 1
 
-class Adapter(object):
+    def neutral(self):
+        return -1
 
-    obj = object	
+    def earth(self):
+        return 0
 
-    def __init__(self, obj):
-        self.obj = obj
+# Target interface
+class USASocketInterface:
+    def voltage(self): pass
+    def live(self): pass
+    def nodo(self): pass
 
-    def get_noise(self):
-		if self.obj.name == "Dog":
-			return self.obj.bark()
-        
+# The Adapter
+class Adapter(USASocketInterface):
+    __socket = None
+
+    def __init__(self, socket):
+        self.__socket = socket
+
+    def voltage(self):
+        return 110
+
+    def live(self):
+        return self.__socket.live()
+
+    def nodo(self):
+        return self.__socket.neutral()
+
+# Client
+class ElectricKettle:
+    __power = None
+
+    def __init__(self, power):
+        self.__power = power
+
+    def boil(self):
+        if self.__power.voltage() > 110:
+            print "Kettle on fire!"
+        else:
+            if self.__power.live()    == 1 and \
+               self.__power.nodo() == -1:
+                print "Coffee time!"
+            else:
+                print "No power."
 
 
 def main():
-    dog = Dog()
-    adapt = Adapter(dog)
-    print adapt.get_noise()
-
-
+    # Plug in
+    usa = USASocketInterface()
+    kettle  = ElectricKettle(usa)
+    socket  = Socket()
+    adapter = Adapter(socket)
+    kettle1 = ElectricKettle(adapter)
+    # Make coffee
+    kettle.boil()
+    kettle1.boil()
+    
+    return 0
 
 if __name__ == "__main__":
     main()
