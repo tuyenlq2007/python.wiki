@@ -1,1 +1,375 @@
-Home1
+'''
+Created on Jun 17, 2016
+PythonModule.py
+@author: tuyen.lq
+'''
+#Singleton as Borg
+class Borg:
+
+    __shared_state = {}
+    __instance = None
+    
+    def __init__(self):
+        self.__dict__ = self.__shared_state
+        #Borg template all your code her
+        
+    def get_instance(self):
+        from selenium import webdriver
+        if (self.__instance == None):
+            self.__instance = webdriver.Firefox()
+        return self.__instance
+    
+    def quit(self):
+        self.instance.quit()
+
+    
+######Convert locator#################
+#Convert locator
+class ConvertLocator:
+    
+    def convert_locator(self, ByLocator):
+        driver = Borg()        
+        return {
+            'name': driver.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+            'xpath': driver.get_instance().find_element_by_name(ByLocator.split('#')[1]),
+        }[ByLocator.split('#')[0]]
+
+
+#####Singleton Class Execution Flag##################
+#class OnlyOne:       
+#     __instance = True
+#     def __getattr__(self):
+#         return  OnlyOne.__instance
+#     def __setattr__(self, bInstance):
+#         OnlyOne.__instance = bInstance
+class OnlyOne:
+ 
+    __shared_state = {}
+    __instance = None
+     
+    def __init__(self):
+        self.__dict__ = self.__shared_state
+        #Borg template all your code her
+     
+    def setattr(self, bBool):        
+        self.__instance = bBool
+         
+    def getattr(self):        
+        if (self.__instance == None):
+            self.__instance = True
+        return self.__instance
+ 
+
+
+#######ObserverPage################
+#ObserverPage
+class ObserverPage:
+    def __init__(self):
+        self._observers = []
+
+    def attach(self, observer):
+        if observer not in self._observers:
+            self._observers.append(observer)
+
+    def detach(self, observer):
+        try:
+            self._observers.remove(observer)
+        except ValueError:
+            pass
+
+    def notifyFall(self, error):
+        for observer in self._observers:            
+                observer.updateFall(error)
+
+
+#AbstractObserverChilds
+class AbstractObserver:
+    #optional argument
+    def updateFall(self, error={}):
+        pass
+        
+#ObserverLog derived from AbstractObserver
+class ObserverLog(AbstractObserver):
+    #abstractmethod
+    def updateFall(self, error):
+        #Log Error
+        print('Log ERROR %s' % error)
+
+#ObserverState
+class ObserverState(AbstractObserver):    
+    #abstractmethod    
+    def updateFall(self, error={}):
+        #Set execution STOP
+        onlyOne = OnlyOne() 
+        onlyOne.setattr(False)
+        print ("set __State: " + str(onlyOne.getattr()))    
+
+                       
+###PageApi####################
+class PageApi(ObserverPage):
+    
+    def __init__(self, className):
+        ObserverPage.__init__(self)       
+        self.__className = className
+        
+    def navigateUrl(self, __url):
+        Borg().get_instance().get(__url)
+        
+    def setWebEdit(self, __locator, __value):
+        #terminate if flag OnlyOne is False
+        if not OnlyOne().getattr(): return None
+        try:
+            webElement = ConvertLocator().convert_locator(__locator)
+            webElement.send_keys(__value)
+        except Exception as e:
+            #Log file & Set flag OnlyOn is False so STOP continue
+            view1 = ObserverLog()
+            view2 = ObserverState()    
+            self.attach(view1)
+            self.attach(view2)
+            self.notifyFall(self.__className + str(e)) 
+        #run next
+
+    
+            
+###String handle############
+class StringHandle:
+    def GetStringBetweenTwoString(self, haystack, need, needtwo):      
+        if (haystack.find(need) < 0) and (haystack.find(needtwo) < 0)  : return haystack
+        if (haystack.find(need) >= 0) and (haystack.find(needtwo) < 0) : return haystack[len(need):]
+        if (haystack.find(need) < 0) and (haystack.find(needtwo) >= 0) : return haystack[:len(haystack) - len(needtwo)]        
+        istart = haystack.find(need)
+        istop = haystack.find(needtwo)   
+        if (need==''):
+            return haystack[:istop]
+        if (needtwo==''):
+            return haystack[istart+len(need):len(haystack)]   
+        return haystack[istart + len(need):istop]
+           
+              
+###Sample Execution###########     
+def main():
+    pageApi =  PageApi("Yahoo")
+    pageApi.navigateUrl("http://yahoo.com")
+    #x = OnlyOne() 
+    #x.setattr(False)
+    #print(str(x.getattr()))
+    pageApi.setWebEdit('name#q', 'abc')
+    #print(str(x.getattr()))    
+#     #call iron python
+#     import os
+#     os.chdir("C:\\IronPython 2.7")
+#     os.system(r"ipy D:\python\sample\.pyiron C:\Intel\foo1.xls Sheet1 Sheet2")
+#temp = StringHandle()
+#print(temp.GetStringBetweenTwoString("abcde", "bc", "e"))
+       
+if __name__ == '__main__':
+    main()       
+
+
+
+
+
+#print(OnlyOne().__getattr__())
+#OnlyOne().__setattr__('go')
+#print(OnlyOne().__getattr__())
+ 
+# str = "Line1#abcd"
+# print str.split('#')[0]
+# 
+# locator='name#p'
+# browser = Borg()        
+# browser.get_instance().get("http://yahoo.com")
+# from selenium.webdriver.common.keys import Keys
+# #elem = browser.get_instance().find_element_by_name(locator.split('#')[1])  # Find the search box
+# elem = ConvertLocator().convert_locator(locator)
+# elem.send_keys('abc' + Keys.RETURN)
+
+
+#import os
+#os.chdir("C:\\IronPython 2.7")
+#os.system(r"ipy D:\python\sample\.pyiron C:\Intel\foo1.xls Sheet1 Sheet2")
+
+# 
+# 
+# #Singleton as Borg1
+# class OnlyOne1:
+#     
+#     __shared_state = {}
+#     __instance = None
+#         
+#     def __init__(self):
+#         self.__dict__ = self.__shared_state
+#         #Borg template all your code her
+#         
+#     def __set_instance(self, bBool):        
+#         self.__instance = bBool
+#             
+#     def __get_instance(self):        
+#         if (self.__instance == None):
+#             self.__instance = True
+#         return self.__instance
+#      
+#        
+# b=OnlyOne1()
+# print str(b.__get_instance())
+# c=OnlyOne1()
+# print str(c.__get_instance())
+# c.__set_instance(False)
+# print str(c.__get_instance())
+
+
+
+# #####Singleton Class Execution Flag##################
+# #class OnlyOne:       
+# #     __instance = True
+# #     def __getattr__(self):
+# #         return  OnlyOne.__instance
+# #     def __setattr__(self, bInstance):
+# #         OnlyOne.__instance = bInstance
+# class OnlyOne1:
+#     __shared_state = {}
+#     __instance = None
+#      
+#     def __init__(self):
+#         self.__dict__ = self.__shared_state
+#         #Borg template all your code her
+#      
+#     def __setattr__(self, bBool):        
+#         self.__instance = bBool
+#          
+#     def __getattr__(self):        
+#         if (self.__instance == None):
+#             self.__instance = True
+#         return self.__instance
+    
+    
+# b=OnlyOne1()
+# print str(b.get_instance())
+# c=OnlyOne1()
+# print str(c.get_instance())
+# c.set_instance(False)
+# print str(c.get_instance())
+
+
+
+        
+
+'''
+Created on Jun 17, 2016
+IronModule.py
+@author: tuyen.lq
+'''
+
+class FileHandle:   
+    def deleteFilesInFolder(self):
+        pass
+    
+    def deleteFile(self, file_path):
+        #!/usr/bin/python
+        import os
+        import os.path
+        #myfile="/tmp/foo.txt"        
+        ## if file exists, delete it ##
+        if os.path.isfile(file_path) and os.path.exists (file_path):
+                os.remove(file_path)
+        else:    ## Show an error ##
+                print("Error: %s file not found" % file_path)
+                
+                
+class ExcelHandle:
+    
+    filehandle = {}
+      
+    def __init__(self):
+        self.filehandle = FileHandle()
+            
+    def compareTowExcel(self, strExcelPath, strSheet1, strSheet2, strResultFile):
+        import clr
+        clr.AddReference("Microsoft.Office.Interop.Excel")
+        from Microsoft.Office.Interop import Excel 
+        ex = Excel.ApplicationClass()   
+        ex.Visible = True
+         
+        workbook = ex.Workbooks.Open(strExcelPath)
+        ws1 = workbook.Worksheets[strSheet1]
+        ws2 = workbook.Worksheets[strSheet2]
+        #print ws1.UsedRange.Rows.Count
+        #print ws.Rows[1].Value2[0,1]
+        #ws1.Cells[1,1].Interior.ColorIndex = 0
+        
+        iCountRows1 = ws1.UsedRange.Rows.Count
+        iCountRows2 = ws1.UsedRange.Rows.Count
+        
+        #print ws1.Rows[1].Value2[0,0]
+        print ws1.Cells[1,1].value()
+          
+        if iCountRows1 > iCountRows2 :
+            iMaxRows = iCountRows1
+        else:
+            iMaxRows = iCountRows2
+         
+        ws1.Cells[2,2].Interior.ColorIndex = 3
+         
+        for iter in range(1,iMaxRows) :
+            iRow=iter
+            iCol=1
+            if ws1.Cells[iRow,iCol].value() <> ws2.Cells[iRow,iCol].value() :        
+                print ws1.Cells(iRow,iCol).value()
+                ws1.Cells[iRow,iCol].Interior.ColorIndex = 3
+                ws2.Cells[iRow,iCol].Interior.ColorIndex = 3
+                CompareTwoSheet = False 
+        
+        ex.DisplayAlerts = False   
+        self.deletefile(strResultFile)
+        workbook.saveas(strResultFile)
+        workbook.close
+        ex.Quit()
+
+    def sortThreeColsExcel(self, strExcelPath, strSheet, strResultFile):
+        import clr
+        import System
+        clr.AddReference("Microsoft.Office.Interop.Excel")     
+        from Microsoft.Office.Interop import Excel
+        
+        ex = Excel.ApplicationClass()   
+        ex.Visible = True
+        xlAscending = 1
+        xlYes = 1 
+        workbook = ex.Workbooks.Open(strExcelPath)        
+        ws = workbook.Worksheets[strSheet]        
+        wsRange = ws.UsedRange        
+        wsRange.Sort (ws.Range('A1'), xlAscending,ws.Range('B1'),System.Type.Missing,xlAscending, ws.Range('C1'), xlAscending, xlYes)   
+        self.deletefile(strResultFile)
+        workbook.saveas(strResultFile)
+        workbook.close
+        ex.Quit()
+    
+    def deletefile(self, strFilePath):
+        filehandle1 = FileHandle()
+        filehandle1.deleteFile(strFilePath)
+
+        
+####Sample Execution###########
+#exInstance = ExcelHandle()
+#common.compareTowExcel('C:\\Intel\\foo1.xls', 'Sheet1','Sheet2', 'C:\\Intel\\foo2.xls')
+#exInstance.sortThreeColsExcel('C:\\Intel\\foo1.xls', 'Sheet1', 'C:\\Intel\\foo2.xls')
+
+
+# import sys, getopt
+# def main(argv):
+#     pass
+# 
+# if __name__ == "__main__":
+#     main(sys.argv[1:])
+#     print 'Number of arguments:', len(sys.argv), 'arguments.'
+#     print 'Argument List:', str(sys.argv)
+#     print sys.argv[1]
+#     common = ExcelHandle()
+#     common.compareTowExcel(sys.argv[1], sys.argv[2], sys.argv[3])
+
+
+    
+    
+
+
