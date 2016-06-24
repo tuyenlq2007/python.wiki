@@ -1,0 +1,8 @@
+Selenium Javascript
+		driver.navigate().to("http://demo.guru99.com/V4/");
+		Thread.sleep(5000);
+		JavascriptExecutor js =(JavascriptExecutor)driver;
+		js.executeScript("document.write(5 + 6);");
+http://www.w3schools.com/js/js_examples.asp
+http://www.ufthelp.com/2014/11/what-is-javascriptexecutor-in-selenium.html
+http://toolsqa.com/selenium-webdriver/javascript-and-selenium-javascriptexecutor/
