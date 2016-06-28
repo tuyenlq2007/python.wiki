@@ -1,3 +1,7 @@
+selenium
+
+https://www.seleniumeasy.com/selenium-tutorials/how-to-handle-javascript-alerts-confirmation-prompts
+
 '''
 Created on Jun 17, 2016
 PythonModule.py
