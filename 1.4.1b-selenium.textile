@@ -67,4 +67,12 @@ browser.get("http://google.com")
 
 from selenium.webdriver.common.keys import Keys
 element = browser.find_element_by_xpath('//*[starts-with(@ng-model,"first")]')
-element.send_keys("1")		
+element.send_keys("1")	
+
+######alert javascript##################
+driver.get("http://www.w3schools.com/jsref/tryit.asp?filename=tryjsref_confirm");
+        driver.switchTo().frame("iframeResult");        
+        driver.findElement(By.xpath("//button[text()='Try it']")).click();
+        Thread.sleep(1000);
+        Alert alert = driver.switchTo().alert();
+        alert.dismiss();	
