@@ -1,0 +1,16 @@
+		  
+Using css
+		final WebDriver driver = new ChromeDriver();
+		driver.get("http://demos.telerik.com/kendo-ui/grid/editing-popup");
+		//To locate table.
+		  WebElement myedit = driver.findElement(By.xpath(".//*[@id='grid']/div[3]/table/tbody/tr[1]/td[5]/a[1]"));
+		  //To locate rows of table.
+		  String winHandleBefore = driver.getWindowHandle();
+		  myedit.click();		  
+		// Switch to new window opened
+		  for(String winHandle : driver.getWindowHandles()){
+		      driver.switchTo().window(winHandle);
+		  }
+		  
+		  WebElement text = driver.findElement(By.cssSelector("input[name=ProductName]")) ;
+		  text.sendKeys("abc");
